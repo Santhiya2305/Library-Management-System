@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students - Library Management System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="students">
+  <div class="app-layout">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <h2>Library System</h2>
+          <span>Admin Panel</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/books.html" class="nav-link">Books</a>
+          <a href="/students.html" class="nav-link active">Students</a>
+          <a href="/issue.html" class="nav-link">Issue Book</a>
+          <a href="/returns.html" class="nav-link">Return Book</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle menu">&#9776;</button>
+          <h1>Student Management</h1>
+        </div>
+        <span id="adminBadge" class="admin-badge">Admin</span>
+      </header>
+
+      <main class="page-body">
+        <div id="alertBox" class="alert" role="alert"></div>
+
+        <!-- Add / Edit Student Form -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="studentFormTitle">Add New Student</h2>
+          </div>
+
+          <form id="studentForm">
+            <input type="hidden" id="editStudentDbId" />
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="studentId">Student ID *</label>
+                <input type="text" id="studentId" placeholder="e.g. STU205" required />
+              </div>
+
+              <div class="form-group">
+                <label for="studentName">Student Name *</label>
+                <input type="text" id="studentName" placeholder="Enter full name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="department">Department *</label>
+                <input type="text" id="department" placeholder="e.g. Information Technology" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" placeholder="student@college.edu" required />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="saveStudentBtn" class="btn btn-primary">Add Student</button>
+              <button type="button" id="cancelStudentEditBtn" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Students Table -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Registered Students</h2>
+            <div class="search-box">
+              <input type="text" id="studentSearchInput" placeholder="Search by name, ID, or department..." />
+              <button type="button" id="clearStudentSearchBtn" class="btn btn-secondary btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Name</th>
+                  <th>Department</th>
+                  <th>Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr>
+                  <td colspan="5" class="empty-row">Loading students...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/students.js"></script>
+</body>
+</html>

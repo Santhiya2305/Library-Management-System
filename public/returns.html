@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Return Book - Library Management System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="returns">
+  <div class="app-layout">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <h2>Library System</h2>
+          <span>Admin Panel</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/books.html" class="nav-link">Books</a>
+          <a href="/students.html" class="nav-link">Students</a>
+          <a href="/issue.html" class="nav-link">Issue Book</a>
+          <a href="/returns.html" class="nav-link active">Return Book</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle menu">&#9776;</button>
+          <h1>Book Return Management</h1>
+        </div>
+        <span id="adminBadge" class="admin-badge">Admin</span>
+      </header>
+
+      <main class="page-body">
+        <div id="alertBox" class="alert" role="alert"></div>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Issued &amp; Returned Books</h2>
+            <div class="search-box">
+              <select id="issueStatusFilter">
+                <option value="">All Records</option>
+                <option value="Issued" selected>Currently Issued</option>
+                <option value="Returned">Returned</option>
+              </select>
+              <a href="/issue.html" class="btn btn-primary btn-sm">Issue New Book</a>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Book</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th>Return Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="returnsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-row">Loading issue records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/issue.js"></script>
+</body>
+</html>

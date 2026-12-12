@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Library Management System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="login-page" data-page="login">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">LMS</div>
+      <h1>Library Management</h1>
+      <p>Sign in with your admin account</p>
+    </div>
+
+    <div id="alertBox" class="alert" role="alert"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required />
+      </div>
+
+      <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Login</button>
+    </form>
+
+    <div class="demo-credentials">
+      <strong>Default Admin Login:</strong><br />
+      Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>admin123</code>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
